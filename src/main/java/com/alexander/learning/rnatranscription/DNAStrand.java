@@ -1,3 +1,6 @@
+
+package com.alexander.learning.rnatranscription;
+
 public class  DNAStrand {
     private String dnaNucleotidesSequence;
     private RNAComplement rnaComplement;
@@ -32,12 +35,20 @@ public class  DNAStrand {
 
 
 
+//    @Override
+//    public String toString() {
+//        return """
+//                %22s: %s
+//                %22s: %s%n""".formatted( "DNA strand", dnaNucleotidesSequence, "Transcribed RNA strand",
+//                rnaComplement.rnaNucleotidesSequence);
+//    }
+
+    /*The complement RNA strand in returned by the toString method because I needed a public method to
+    return the transcribed DNA strand in order to create my 1st test for Maven.
+    */
     @Override
     public String toString() {
-        return """
-                %22s: %s
-                %22s: %s%n""".formatted( "DNA strand", dnaNucleotidesSequence, "Transcribed RNA strand",
-                rnaComplement.rnaNucleotidesSequence);
+        return rnaComplement.rnaNucleotidesSequence;
     }
 }
 
