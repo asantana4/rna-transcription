@@ -1,5 +1,5 @@
 
-package com.alexander.learning.rnatranscription;
+package com.asantana4.learning.rnatranscription;
 
 public class  DNAStrand {
     private String dnaNucleotidesSequence;
