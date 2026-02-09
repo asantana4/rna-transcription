@@ -26,33 +26,36 @@ The program applies these rules to generate the RNA sequence from a given DNA st
 ## Built with
 
 - Java 17
-- IntelliJ IDEA
+- Apache Maven
+- JUnit 5
+- IntelliJ IDEA (recommended IDE)
 
 ## Getting started
 
 ### Prerequisites
 
 - Java 17 or later
+- Apache Maven 3.8+  
+  (or an IDE with built-in Maven support, such as IntelliJ IDEA)
 
 ### Getting the project 
 
-1. Clone the repository
-2. Or download it as a ZIP
+1. Clone the repository:
+```bash
+git clone https://github.com/asantana4/rna-transcription.git
+```
+2. Or download it as a ZIP and extract it
 
 ### Running the project
 
-1. Open the project in IntelliJ IDEA or any IDE
-2. Locate Main.java
-3. Click the Run button
-
-or if you use the terminal:
+1.From the project root, run:
 
 ```bash
-javac Main.java
-java Main
+mvn test
 ```
 
-Note: This assumes Main.java is in the project root and uses no packages.
+This will compile the project and run all tests located in
+src/test/java.
 
 ## Usage
 
