@@ -8,17 +8,18 @@ public class Cell {
     private final DNAStrand dnaStrand;
     private final RNAm rnaM;
 
-    public Cell(String cellName, DNAStrand dnaStrand) {
+    public Cell(String cellName, List<DNANucleotide> dnaNucleotideSequence) {
         this.cellName = cellName;
-        this.dnaStrand = dnaStrand;
-        rnaM = transcribeRNA(dnaStrand);
+        this.dnaStrand = new DNAStrand(dnaNucleotideSequence);
+        rnaM = new RNAm(transcribeRNA(dnaNucleotideSequence));
     }
 
-    public static RNAm transcribeRNA(DNAStrand dnaStrand) {
+
+    public static List<RNANucleotide> transcribeRNA(List<DNANucleotide> dnaNucleotideSequence) {
         RNANucleotide rnaNucleotide;
-        RNANucleotide[] rnaNucleotideArray = new RNANucleotide[dnaStrand.getDnaNucleotideSequence().size()];
+        RNANucleotide[] rnaNucleotideArray = new RNANucleotide[dnaNucleotideSequence.size()];
         int index = 0;
-        for (DNANucleotide dnaNucleotide: dnaStrand.getDnaNucleotideSequence()) {
+        for (DNANucleotide dnaNucleotide: dnaNucleotideSequence) {
 
             switch(dnaNucleotide) {
                 case CYTOSINE -> rnaNucleotide = RNANucleotide.GUANINE;
@@ -32,29 +33,54 @@ public class Cell {
             rnaNucleotideArray[index] = rnaNucleotide;
             index++;
         }
-        return new RNAm(List.of(rnaNucleotideArray));
+        return List.of(rnaNucleotideArray);
     }
+
+
+
+
+    class  DNAStrand {
+            private final List<DNANucleotide> dnaNucleotideSequence;
+
+            DNAStrand(List<DNANucleotide> dnaNucleotideSequence) {
+                this.dnaNucleotideSequence = dnaNucleotideSequence;
+            }
+
+            public List<DNANucleotide> getDnaNucleotideSequence() {
+                return dnaNucleotideSequence;
+            }
+
+
+            @Override
+            public String toString() {
+                StringBuilder stringBuilder = new StringBuilder();
+                for (DNANucleotide nucleotide : dnaNucleotideSequence) {
+                    stringBuilder.append(nucleotide.name().charAt(0));
+                }
+                return stringBuilder.toString();
+            }
+        }
+
+     class RNAm {
+
+            private final List<RNANucleotide> rnaNucleotideSequence;
+
+            RNAm(List<RNANucleotide> rnaNucleotideSequence) {
+                this.rnaNucleotideSequence = rnaNucleotideSequence;
+            }
+
+            @Override
+            public String toString() {
+                StringBuilder stringBuilder = new StringBuilder();
+                for (RNANucleotide nucleotide : rnaNucleotideSequence) {
+                    stringBuilder.append(nucleotide.name().charAt(0));
+                }
+                return stringBuilder.toString();
+            }
+        }
 
     @Override
     public String toString() {
-//        Random random = new Random();
-//        Deoxyribose deoxyribose = new Deoxyribose();
-//        Phosphate phosphate = new Phosphate();
-//        DNANucleotide[] dnaBaseArray = DNANucleotide.values();
-//
-//        DNANucleotide[] dnaNucleotideArray = new DNANucleotide[7];
-//
-//        for (int i = 0; i < 7; i++) {
-//            DNANucleotide dnaBase = dnaBaseArray[random.nextInt(4)];
-//            dnaNucleotideArray[i] = new DNANucleotide(dnaBase, deoxyribose, phosphate);
-//        }
-//        DNAStrand dnaStrand = new DNAStrand(List.of(dnaNucleotideArray));
-//
-//
-//        return "";
-
-
-
-        return "";
+        return "%s%n%s".formatted(dnaStrand, rnaM);
     }
 }

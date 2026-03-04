@@ -21,11 +21,10 @@ public class CellTest {
         dnaNucleotideList.add(DNANucleotide.ADENINE);
         dnaNucleotideList.add(DNANucleotide.ADENINE);
 
-        DNAStrand dnaStrand = new DNAStrand(List.copyOf(dnaNucleotideList));
-        RNAm rnaStrand = Cell.transcribeRNA(dnaStrand);
+        Cell skinCell = new Cell ("Skin cell", dnaNucleotideList);
+        String expectedToString = "%s%n%s".formatted("TTGCCAA", "AACGGUU");
 
-
-        assertEquals("AACGGUU", rnaStrand.toString());
+        assertEquals(expectedToString, skinCell.toString());
     }
 
 }
