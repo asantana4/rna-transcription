@@ -1,4 +1,5 @@
 package com.asantana4.learning.rnatranscription;
 
-public record DNANucleotide(DNANitrogenousBase base, Deoxyribose pentoseSugar, Phosphate phosphate) {
+public enum DNANucleotide {
+    ADENINE, GUANINE, CYTOSINE, THYMINE
 }

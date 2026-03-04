@@ -1,6 +1,5 @@
 package com.asantana4.learning.rnatranscription;
 
-public record RNANucleotide(RNANitrogenousBase base, Ribose pentoseSugar, Phosphate phosphate) {
-
-
+public enum RNANucleotide {
+    ADENINE, GUANINE, CYTOSINE, URACIL
 }

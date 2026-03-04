@@ -9,24 +9,20 @@ public class CellTest {
 
     @Test
     void transcribeDNAToRNA() {
-        Deoxyribose deoxyRibose = new Deoxyribose();
-        Phosphate phosphate = new Phosphate();
+
         int listLength = 7;
         List<DNANucleotide> dnaNucleotideList = new ArrayList<>(listLength);
 
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.THYMINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.THYMINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.GUANINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.CYTOSINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.CYTOSINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.ADENINE, deoxyRibose, phosphate));
-        dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.ADENINE, deoxyRibose, phosphate));
+        dnaNucleotideList.add(DNANucleotide.THYMINE);
+        dnaNucleotideList.add(DNANucleotide.THYMINE);
+        dnaNucleotideList.add(DNANucleotide.GUANINE);
+        dnaNucleotideList.add(DNANucleotide.CYTOSINE);
+        dnaNucleotideList.add(DNANucleotide.CYTOSINE);
+        dnaNucleotideList.add(DNANucleotide.ADENINE);
+        dnaNucleotideList.add(DNANucleotide.ADENINE);
 
         DNAStrand dnaStrand = new DNAStrand(List.copyOf(dnaNucleotideList));
         RNAm rnaStrand = Cell.transcribeRNA(dnaStrand);
-
-
-
 
 
         assertEquals("AACGGUU", rnaStrand.toString());

@@ -59,7 +59,7 @@ public class  DNAStrand {
     public String toString() {
         StringBuilder stringBuilder = new StringBuilder();
         for (DNANucleotide nucleotide : dnaNucleotideSequence) {
-            stringBuilder.append(nucleotide.base().name().charAt(0));
+            stringBuilder.append(nucleotide.name().charAt(0));
         }
         return stringBuilder.toString();
     }
