@@ -2,9 +2,19 @@ package com.asantana4.learning.rnatranscription;
 
 import java.util.List;
 
-public class RNATranscriber {
+public class Cell {
 
-    public static List<RNANucleotide> transcribeRNA(DNAStrand dnaStrand) {
+    private final String cellName;
+    private final DNAStrand dnaStrand;
+    private final RNAm rnaM;
+
+    public Cell(String cellName, DNAStrand dnaStrand) {
+        this.cellName = cellName;
+        this.dnaStrand = dnaStrand;
+        rnaM = transcribeRNA(dnaStrand);
+    }
+
+    public static RNAm transcribeRNA(DNAStrand dnaStrand) {
         Ribose ribose = new Ribose();
         Phosphate phosphate = new Phosphate();
         RNANitrogenousBase rnaBase;
@@ -24,7 +34,7 @@ public class RNATranscriber {
             rnaNucleotideArray[index] = new RNANucleotide(rnaBase, ribose, phosphate);
             index++;
         }
-        return List.of(rnaNucleotideArray);
+        return new RNAm(List.of(rnaNucleotideArray));
     }
 
     @Override

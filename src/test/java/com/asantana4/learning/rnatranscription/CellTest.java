@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RNATranscriberTest {
+public class CellTest {
 
     @Test
     void transcribeDNAToRNA() {
@@ -23,16 +23,13 @@ public class RNATranscriberTest {
         dnaNucleotideList.add(new DNANucleotide(DNANitrogenousBase.ADENINE, deoxyRibose, phosphate));
 
         DNAStrand dnaStrand = new DNAStrand(List.copyOf(dnaNucleotideList));
-        List<RNANucleotide> rnaNucleotides = RNATranscriber.transcribeRNA(dnaStrand);
-        StringBuilder stringBuilder = new StringBuilder();
-        for (RNANucleotide nucleotide : rnaNucleotides) {
-            stringBuilder.append(nucleotide.base().name().charAt(0));
-        }
+        RNAm rnaStrand = Cell.transcribeRNA(dnaStrand);
 
 
 
 
-        assertEquals("AACGGUU", stringBuilder.toString());
+
+        assertEquals("AACGGUU", rnaStrand.toString());
     }
 
 }

@@ -2,8 +2,8 @@ package com.asantana4.learning.rnatranscription;
 import java.util.Random;
 
 /*
-Working on RNATranscriberTest. Now, I have to run the Maven test (probably after I commit
-the changes).
+Working on simplifying the project by eliminating some irrelevant classes such as Phosphate
+and Ribose.
 * */
 public class Main {
 
