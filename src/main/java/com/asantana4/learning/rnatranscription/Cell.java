@@ -9,23 +9,38 @@ public class Cell {
     private final RNAm rnaM;
 
     public Cell(String cellName, List<DNANucleotide> dnaNucleotideSequence) {
+        this(cellName, dnaNucleotideSequence, true);
+    }
+
+    public Cell(String cellName, List<DNANucleotide> dnaNucleotideSequence, boolean isATemplateStrand) {
         this.cellName = cellName;
-        this.dnaStrand = new DNAStrand(dnaNucleotideSequence);
+        dnaStrand = new DNAStrand(dnaNucleotideSequence, isATemplateStrand);
         rnaM = new RNAm(transcribeRNA(dnaNucleotideSequence));
     }
 
+    public DNAStrand getDnaStrand() {
+        return dnaStrand;
+    }
 
-    public static List<RNANucleotide> transcribeRNA(List<DNANucleotide> dnaNucleotideSequence) {
+    public RNAm getRnaM() {
+        return rnaM;
+    }
+
+    private List<RNANucleotide> transcribeRNA(List<DNANucleotide> dnaNucleotideSequence) {
         RNANucleotide rnaNucleotide;
         RNANucleotide[] rnaNucleotideArray = new RNANucleotide[dnaNucleotideSequence.size()];
         int index = 0;
         for (DNANucleotide dnaNucleotide: dnaNucleotideSequence) {
 
             switch(dnaNucleotide) {
-                case CYTOSINE -> rnaNucleotide = RNANucleotide.GUANINE;
-                case THYMINE -> rnaNucleotide = RNANucleotide.ADENINE;
-                case ADENINE -> rnaNucleotide = RNANucleotide.URACIL;
-                case GUANINE -> rnaNucleotide = RNANucleotide.CYTOSINE;
+                case CYTOSINE -> rnaNucleotide = dnaStrand.isATemplateStrand? RNANucleotide.GUANINE :
+                                    RNANucleotide.CYTOSINE;
+                case THYMINE -> rnaNucleotide = dnaStrand.isATemplateStrand? RNANucleotide.ADENINE:
+                        RNANucleotide.URACIL;
+                case ADENINE -> rnaNucleotide = dnaStrand.isATemplateStrand? RNANucleotide.URACIL :
+                        RNANucleotide.ADENINE;
+                case GUANINE -> rnaNucleotide = dnaStrand.isATemplateStrand? RNANucleotide.CYTOSINE :
+                        RNANucleotide.GUANINE;
                 default -> throw new IllegalArgumentException(
                         "Invalid DNA nucleotide: " + dnaNucleotide.name());
 
@@ -39,16 +54,16 @@ public class Cell {
 
 
 
-    class  DNAStrand {
+    static class  DNAStrand {
             private final List<DNANucleotide> dnaNucleotideSequence;
+            private final boolean isATemplateStrand;
 
-            DNAStrand(List<DNANucleotide> dnaNucleotideSequence) {
+
+            private DNAStrand(List<DNANucleotide> dnaNucleotideSequence, boolean isATemplateStrand) {
                 this.dnaNucleotideSequence = dnaNucleotideSequence;
+                this.isATemplateStrand = isATemplateStrand;
             }
 
-            public List<DNANucleotide> getDnaNucleotideSequence() {
-                return dnaNucleotideSequence;
-            }
 
 
             @Override
@@ -61,11 +76,11 @@ public class Cell {
             }
         }
 
-     class RNAm {
+     static class RNAm {
 
             private final List<RNANucleotide> rnaNucleotideSequence;
 
-            RNAm(List<RNANucleotide> rnaNucleotideSequence) {
+            private RNAm(List<RNANucleotide> rnaNucleotideSequence) {
                 this.rnaNucleotideSequence = rnaNucleotideSequence;
             }
 
