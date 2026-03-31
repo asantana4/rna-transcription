@@ -14,9 +14,13 @@ public enum RnaNucleotide {
         this.DnaComplement = DnaComplement;
     }
 
-    public DnaNucleotide DnaCompliment() {
+
+
+    public DnaNucleotide DnaComplement() {
         return DnaComplement;
     }
+
+
 
     public String shortTitle() {
         return shortTitle;

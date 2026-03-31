@@ -22,22 +22,25 @@ public class DnaStrandTest {
         dnaNucleotideList.add(DnaNucleotide.ADENINE);
 
         DnaStrand dnaStrand = new DnaStrand(dnaNucleotideList);
-        String expectedToString = "%s%n%s".formatted("TTGCCAA", "AACGGUU");
+        String expectedToString = "%s%n%s".formatted("DNA strand: " + "\t" + "TTGCCAA",
+                                                            "RNA complement: " + "\t" + "AACGGUU");
         assertEquals(expectedToString, dnaStrand.toString());
 
-//        List<DnaNucleotide> dnaNucleotideList2 = new ArrayList<>(listLength);
 
-//        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
-//        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
-//        dnaNucleotideList2.add(DnaNucleotide.CYTOSINE);
-//        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
-//        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
-//        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
-//        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
+        List<DnaNucleotide> dnaNucleotideList2 = new ArrayList<>(listLength);
 
-//        RnaTranscriber skinRnaTranscriber2 = new RnaTranscriber(dnaNucleotideList2, false);
-//        String expectedToString2 = "%s%n%s".formatted("AACGGTT", "AACGGUU");
-//        assertEquals(expectedToString2, skinRnaTranscriber2.toString());
+        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
+        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
+        dnaNucleotideList2.add(DnaNucleotide.CYTOSINE);
+        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
+        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
+        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
+        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
+
+        DnaStrand dnaStrand2 = new DnaStrand(dnaNucleotideList2, DnaStrandType.CODING);
+        String expectedToString2 = "%s%n%s".formatted("DNA strand: " + "\t" + "AACGGTT",
+                                                            "RNA complement: " + "\t" + "AACGGUU");
+        assertEquals(expectedToString2, dnaStrand2.toString());
 
 
 

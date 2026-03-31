@@ -9,11 +9,11 @@ public record RnaStrand(List<RnaNucleotide> rnaNucleotideSequence, DnaStrand sou
 
     @Override
     public String toString() {
-        StringBuilder nucleotideShortTitleSequence = new StringBuilder();
-        for (RnaNucleotide nucleotide : rnaNucleotideSequence) {
-            nucleotideShortTitleSequence.append(nucleotide.shortTitle());
+        StringBuilder rnaNucleotideSequence = new StringBuilder();
+        for (RnaNucleotide nucleotide : this.rnaNucleotideSequence) {
+            rnaNucleotideSequence.append(nucleotide.shortTitle());
         }
-        return nucleotideShortTitleSequence.toString();
+        return rnaNucleotideSequence.toString();
     }
 
 }
