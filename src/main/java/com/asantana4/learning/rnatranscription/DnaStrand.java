@@ -1,6 +1,7 @@
 package com.asantana4.learning.rnatranscription;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class DnaStrand {
@@ -23,13 +24,36 @@ public class DnaStrand {
         return complementRnaStrand;
     }
 
-    @Override
-    public String toString() {
+    public String dnaStrandNucleotideSequenceString() {
         StringBuilder dnaNucleotideSequence = new StringBuilder();
         for (DnaNucleotide nucleotide : this.dnaNucleotideSequence) {
             dnaNucleotideSequence.append(nucleotide.shortTitle());
         }
-        return  "%s%n%s".formatted("DNA strand: " + "\t" + dnaNucleotideSequence,
-                                         "RNA complement: " + "\t" + complementRnaStrand);
+        return dnaNucleotideSequence.toString();
+    }
+
+    @Override
+    public String toString() {
+        return  "%s%n%s%n%s".formatted(dnaStrandType + " STRAND",
+                                            "DNA strand: " + "\t\t" + dnaStrandNucleotideSequenceString(),
+                                            "RNA complement: " + "\t" +
+                                            complementRnaStrand.rnaStrandNucleotideSequenceString());
+    }
+
+    public static List<DnaNucleotide> toDnaNucleotideList(String s) {
+        List<DnaNucleotide> dnaNucleotides = new ArrayList<>();
+        char[] nucleotidesArray = s.toCharArray();
+        for (char c : nucleotidesArray)
+            for (DnaNucleotide n : DnaNucleotide.values())
+                if (Character.toUpperCase(c) == n.shortTitle().charAt(0))
+                    dnaNucleotides.add(n);
+
+        return dnaNucleotides;
+    }
+
+    public static void main(String[] args) {
+        DnaStrandType type = DnaStrandType.valueOf(args[1].toUpperCase());
+        DnaStrand dnaStrand = new DnaStrand(toDnaNucleotideList(args[0]), type);
+        System.out.println(dnaStrand);
     }
 }

@@ -22,8 +22,9 @@ public class DnaStrandTest {
         dnaNucleotideList.add(DnaNucleotide.ADENINE);
 
         DnaStrand dnaStrand = new DnaStrand(dnaNucleotideList);
-        String expectedToString = "%s%n%s".formatted("DNA strand: " + "\t" + "TTGCCAA",
-                                                            "RNA complement: " + "\t" + "AACGGUU");
+        String expectedToString = "%s%n%s%n%s".formatted("TEMPLATE STRAND",
+                                                          "DNA strand: " + "\t\t" + "TTGCCAA",
+                                                          "RNA complement: " + "\t" + "AACGGUU");
         assertEquals(expectedToString, dnaStrand.toString());
 
 
@@ -38,8 +39,9 @@ public class DnaStrandTest {
         dnaNucleotideList2.add(DnaNucleotide.THYMINE);
 
         DnaStrand dnaStrand2 = new DnaStrand(dnaNucleotideList2, DnaStrandType.CODING);
-        String expectedToString2 = "%s%n%s".formatted("DNA strand: " + "\t" + "AACGGTT",
-                                                            "RNA complement: " + "\t" + "AACGGUU");
+        String expectedToString2 = "%s%n%s%n%s".formatted( "CODING STRAND",
+                                                                "DNA strand: " + "\t\t" + "AACGGTT",
+                                                                "RNA complement: " + "\t" + "AACGGUU");
         assertEquals(expectedToString2, dnaStrand2.toString());
 
 

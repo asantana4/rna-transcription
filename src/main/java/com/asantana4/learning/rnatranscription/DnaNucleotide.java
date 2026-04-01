@@ -7,7 +7,6 @@ public enum DnaNucleotide {
     GUANINE("G", RnaNucleotide.CYTOSINE, RnaNucleotide.GUANINE),
     THYMINE("T", RnaNucleotide.ADENINE, RnaNucleotide.URACIL);
 
-
     private final RnaNucleotide templateStrandRnaComplement;
     private final RnaNucleotide codingStrandRnaComplement;
     private final String shortTitle;

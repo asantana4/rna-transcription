@@ -4,16 +4,18 @@ import java.util.List;
 
 public record RnaStrand(List<RnaNucleotide> rnaNucleotideSequence, DnaStrand sourceDnaStrand){
 
-
-
-
+    public String rnaStrandNucleotideSequenceString() {
+        StringBuilder dnaNucleotideSequence = new StringBuilder();
+        for (RnaNucleotide nucleotide : rnaNucleotideSequence) {
+            dnaNucleotideSequence.append(nucleotide.shortTitle());
+        }
+        return dnaNucleotideSequence.toString();
+    }
     @Override
     public String toString() {
-        StringBuilder rnaNucleotideSequence = new StringBuilder();
-        for (RnaNucleotide nucleotide : this.rnaNucleotideSequence) {
-            rnaNucleotideSequence.append(nucleotide.shortTitle());
-        }
-        return rnaNucleotideSequence.toString();
+        return  "%s%n%s%n%s".formatted("RNA strand: " + "\t\t" + rnaStrandNucleotideSequenceString(),
+                                            "Source DNA strand: " + "\t" +
+                                            sourceDnaStrand.dnaStrandNucleotideSequenceString());
     }
 
 }
