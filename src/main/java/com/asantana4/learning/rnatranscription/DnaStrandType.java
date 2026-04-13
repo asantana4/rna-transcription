@@ -7,7 +7,7 @@ enum DnaStrandType {
 
     CODING {
         @Override
-        public List<RnaNucleotide> transcribe(List<DnaNucleotide> dnaNucleotides) {
+        public List<RnaNucleotide> transcribeDna(List<DnaNucleotide> dnaNucleotides) {
             List<RnaNucleotide> rnaSequence = new ArrayList<>(dnaNucleotides.size());
             for (DnaNucleotide dnaN: dnaNucleotides) {
                 rnaSequence.add(dnaN.codingStrandRnaComplement());
@@ -17,7 +17,7 @@ enum DnaStrandType {
     },
     TEMPLATE {
         @Override
-        public List<RnaNucleotide> transcribe(List<DnaNucleotide> dnaNucleotides) {
+        public List<RnaNucleotide> transcribeDna(List<DnaNucleotide> dnaNucleotides) {
             List<RnaNucleotide> rnaSequence = new ArrayList<>(dnaNucleotides.size());
             for (DnaNucleotide dnaN: dnaNucleotides) {
                 rnaSequence.add(dnaN.templateStrandRnaComplement());
@@ -26,5 +26,5 @@ enum DnaStrandType {
             return rnaSequence;
         }
     };
-    public abstract List<RnaNucleotide> transcribe(List<DnaNucleotide> dnaNucleotides);
+    public abstract List<RnaNucleotide> transcribeDna(List<DnaNucleotide> dnaNucleotides);
 }

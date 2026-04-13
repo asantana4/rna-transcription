@@ -13,7 +13,7 @@ public record RnaStrand(List<RnaNucleotide> rnaNucleotideSequence, DnaStrand sou
     }
     @Override
     public String toString() {
-        return  "%s%n%s%n%s".formatted("RNA strand: " + "\t\t" + rnaStrandNucleotideSequenceString(),
+        return  "%s%n%s%n".formatted("RNA strand: " + "\t\t" + rnaStrandNucleotideSequenceString(),
                                             "Source DNA strand: " + "\t" +
                                             sourceDnaStrand.dnaStrandNucleotideSequenceString());
     }

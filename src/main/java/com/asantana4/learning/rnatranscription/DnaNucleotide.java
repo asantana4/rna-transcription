@@ -11,7 +11,7 @@ public enum DnaNucleotide {
     private final RnaNucleotide codingStrandRnaComplement;
     private final String shortTitle;
 
-    private DnaNucleotide(String shortTitle, RnaNucleotide templateStrandRnaComplement,
+    DnaNucleotide(String shortTitle, RnaNucleotide templateStrandRnaComplement,
                           RnaNucleotide codingStrandRnaComplement) {
         this.shortTitle = shortTitle;
         this.templateStrandRnaComplement = templateStrandRnaComplement;
@@ -24,8 +24,6 @@ public enum DnaNucleotide {
             case CYTOSINE -> GUANINE;
             case GUANINE -> CYTOSINE;
             case THYMINE -> ADENINE;
-            default -> throw new AssertionError("Unknown nucleotide: " + this);
-
         };
     }
 

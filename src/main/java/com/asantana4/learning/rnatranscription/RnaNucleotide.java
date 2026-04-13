@@ -9,7 +9,7 @@ public enum RnaNucleotide {
     private final DnaNucleotide DnaComplement;
     private final String shortTitle;
 
-    private RnaNucleotide(String shortTitle, DnaNucleotide DnaComplement) {
+    RnaNucleotide(String shortTitle, DnaNucleotide DnaComplement) {
         this.shortTitle = shortTitle;
         this.DnaComplement = DnaComplement;
     }

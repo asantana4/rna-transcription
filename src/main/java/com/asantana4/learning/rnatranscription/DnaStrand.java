@@ -16,7 +16,7 @@ public class DnaStrand {
     public DnaStrand(List<DnaNucleotide> dnaNucleotideSequence, DnaStrandType dnaStrandType) {
         this.dnaNucleotideSequence = List.copyOf(dnaNucleotideSequence);
         this.dnaStrandType = dnaStrandType;
-        complementRnaStrand = new RnaStrand(List.copyOf(dnaStrandType.transcribe(dnaNucleotideSequence)),
+        complementRnaStrand = new RnaStrand(List.copyOf(dnaStrandType.transcribeDna(dnaNucleotideSequence)),
                                 this);
     }
 
