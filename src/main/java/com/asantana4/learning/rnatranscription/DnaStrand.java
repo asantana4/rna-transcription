@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DnaStrand {
-
     private final List<DnaNucleotide> dnaNucleotideSequence;
     private final DnaStrandType dnaStrandType;
     private final RnaStrand complementRnaStrand;
@@ -13,10 +12,11 @@ public class DnaStrand {
     public DnaStrand(List<DnaNucleotide> dnaNucleotideSequence) {
         this(dnaNucleotideSequence, DnaStrandType.TEMPLATE);
     }
+
     public DnaStrand(List<DnaNucleotide> dnaNucleotideSequence, DnaStrandType dnaStrandType) {
         this.dnaNucleotideSequence = List.copyOf(dnaNucleotideSequence);
         this.dnaStrandType = dnaStrandType;
-        complementRnaStrand = new RnaStrand(List.copyOf(dnaStrandType.transcribeDna(dnaNucleotideSequence)),
+        complementRnaStrand = new RnaStrand(dnaStrandType.transcribeDna(dnaNucleotideSequence),
                                 this);
     }
 
@@ -27,7 +27,7 @@ public class DnaStrand {
     public String dnaStrandNucleotideSequenceString() {
         StringBuilder dnaNucleotideSequence = new StringBuilder();
         for (DnaNucleotide nucleotide : this.dnaNucleotideSequence) {
-            dnaNucleotideSequence.append(nucleotide.shortTitle());
+            dnaNucleotideSequence.append(nucleotide.name());
         }
         return dnaNucleotideSequence.toString();
     }
@@ -44,11 +44,12 @@ public class DnaStrand {
         List<DnaNucleotide> dnaNucleotides = new ArrayList<>();
         char[] nucleotidesArray = s.toCharArray();
         for (char c : nucleotidesArray)
-            for (DnaNucleotide n : DnaNucleotide.values())
-                if (Character.toUpperCase(c) == n.shortTitle().charAt(0))
-                    dnaNucleotides.add(n);
-
+            dnaNucleotides.add(DnaNucleotide.valueOf(String.valueOf(c)));
         return dnaNucleotides;
+    }
+
+    public void addDnaNucleotide(DnaNucleotide nucleotide) {
+        this.dnaNucleotideSequence.add(nucleotide);
     }
 
     public static void main(String[] args) {

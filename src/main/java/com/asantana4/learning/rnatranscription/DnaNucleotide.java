@@ -2,28 +2,28 @@ package com.asantana4.learning.rnatranscription;
 
 public enum DnaNucleotide {
 
-    ADENINE("A", RnaNucleotide.URACIL, RnaNucleotide.ADENINE),
-    CYTOSINE("C", RnaNucleotide.GUANINE, RnaNucleotide.CYTOSINE),
-    GUANINE("G", RnaNucleotide.CYTOSINE, RnaNucleotide.GUANINE),
-    THYMINE("T", RnaNucleotide.ADENINE, RnaNucleotide.URACIL);
+    A("Adenine", RnaNucleotide.U, RnaNucleotide.A),
+    C("Cytosine", RnaNucleotide.G, RnaNucleotide.C),
+    G("Guanine", RnaNucleotide.C, RnaNucleotide.G),
+    T("Thymine", RnaNucleotide.A, RnaNucleotide.U);
 
     private final RnaNucleotide templateStrandRnaComplement;
     private final RnaNucleotide codingStrandRnaComplement;
-    private final String shortTitle;
+    private final String title;
 
-    DnaNucleotide(String shortTitle, RnaNucleotide templateStrandRnaComplement,
-                          RnaNucleotide codingStrandRnaComplement) {
-        this.shortTitle = shortTitle;
+    DnaNucleotide(String title, RnaNucleotide templateStrandRnaComplement,
+                  RnaNucleotide codingStrandRnaComplement) {
+        this.title = title;
         this.templateStrandRnaComplement = templateStrandRnaComplement;
         this.codingStrandRnaComplement = codingStrandRnaComplement;
     }
 
     public DnaNucleotide DnaComplement() {
         return switch (this) {
-            case ADENINE -> THYMINE;
-            case CYTOSINE -> GUANINE;
-            case GUANINE -> CYTOSINE;
-            case THYMINE -> ADENINE;
+            case A -> T;
+            case C -> G;
+            case G -> C;
+            case T -> A;
         };
     }
 
@@ -35,11 +35,8 @@ public enum DnaNucleotide {
         return codingStrandRnaComplement;
     }
 
-    public String shortTitle() {
-        return shortTitle;
+    public String title() {
+        return title;
     }
-
-
-
 }
 

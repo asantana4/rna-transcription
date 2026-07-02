@@ -1,29 +1,24 @@
 package com.asantana4.learning.rnatranscription;
 
 public enum RnaNucleotide {
-    ADENINE("A", DnaNucleotide.THYMINE),
-    CYTOSINE("C", DnaNucleotide.GUANINE),
-    GUANINE("G", DnaNucleotide.CYTOSINE),
-    URACIL("U", DnaNucleotide.ADENINE);
+    A("Adenine", DnaNucleotide.T),
+    C("Cytosine", DnaNucleotide.G),
+    G("Guanine", DnaNucleotide.C),
+    U("Uracil", DnaNucleotide.A);
 
     private final DnaNucleotide DnaComplement;
-    private final String shortTitle;
+    private final String title;
 
-    RnaNucleotide(String shortTitle, DnaNucleotide DnaComplement) {
-        this.shortTitle = shortTitle;
+    RnaNucleotide(String title, DnaNucleotide DnaComplement) {
+        this.title = title;
         this.DnaComplement = DnaComplement;
     }
-
-
 
     public DnaNucleotide DnaComplement() {
         return DnaComplement;
     }
 
-
-
-    public String shortTitle() {
-        return shortTitle;
+    public String title() {
+        return title;
     }
-
 }

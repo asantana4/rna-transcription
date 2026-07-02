@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 enum DnaStrandType {
-
     CODING {
         @Override
         public List<RnaNucleotide> transcribeDna(List<DnaNucleotide> dnaNucleotides) {
@@ -26,5 +25,6 @@ enum DnaStrandType {
             return rnaSequence;
         }
     };
+
     public abstract List<RnaNucleotide> transcribeDna(List<DnaNucleotide> dnaNucleotides);
 }

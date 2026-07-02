@@ -13,13 +13,13 @@ public class DnaStrandTest {
         int listLength = 7;
         List<DnaNucleotide> dnaNucleotideList = new ArrayList<>(listLength);
 
-        dnaNucleotideList.add(DnaNucleotide.THYMINE);
-        dnaNucleotideList.add(DnaNucleotide.THYMINE);
-        dnaNucleotideList.add(DnaNucleotide.GUANINE);
-        dnaNucleotideList.add(DnaNucleotide.CYTOSINE);
-        dnaNucleotideList.add(DnaNucleotide.CYTOSINE);
-        dnaNucleotideList.add(DnaNucleotide.ADENINE);
-        dnaNucleotideList.add(DnaNucleotide.ADENINE);
+        dnaNucleotideList.add(DnaNucleotide.T);
+        dnaNucleotideList.add(DnaNucleotide.T);
+        dnaNucleotideList.add(DnaNucleotide.G);
+        dnaNucleotideList.add(DnaNucleotide.C);
+        dnaNucleotideList.add(DnaNucleotide.C);
+        dnaNucleotideList.add(DnaNucleotide.A);
+        dnaNucleotideList.add(DnaNucleotide.A);
 
         DnaStrand dnaStrand = new DnaStrand(dnaNucleotideList);
         String expectedToString = "%s%n%s%n%s".formatted("TEMPLATE STRAND",
@@ -30,13 +30,13 @@ public class DnaStrandTest {
 
         List<DnaNucleotide> dnaNucleotideList2 = new ArrayList<>(listLength);
 
-        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
-        dnaNucleotideList2.add(DnaNucleotide.ADENINE);
-        dnaNucleotideList2.add(DnaNucleotide.CYTOSINE);
-        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
-        dnaNucleotideList2.add(DnaNucleotide.GUANINE);
-        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
-        dnaNucleotideList2.add(DnaNucleotide.THYMINE);
+        dnaNucleotideList2.add(DnaNucleotide.A);
+        dnaNucleotideList2.add(DnaNucleotide.A);
+        dnaNucleotideList2.add(DnaNucleotide.C);
+        dnaNucleotideList2.add(DnaNucleotide.G);
+        dnaNucleotideList2.add(DnaNucleotide.G);
+        dnaNucleotideList2.add(DnaNucleotide.T);
+        dnaNucleotideList2.add(DnaNucleotide.T);
 
         DnaStrand dnaStrand2 = new DnaStrand(dnaNucleotideList2, DnaStrandType.CODING);
         String expectedToString2 = "%s%n%s%n%s".formatted( "CODING STRAND",
